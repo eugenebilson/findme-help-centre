@@ -105,8 +105,37 @@ const faqSearch = document.getElementById("faqSearch");
 const searchBtn = document.getElementById("searchBtn");
 const categoryButtons = document.querySelectorAll(".category-btn");
 const noResults = document.getElementById("noResults");
+const faqResults = document.getElementById("faqResults");
+const faqContent = document.querySelector(".faq-content");
+const faqCategories = document.getElementById("faqCategories");
+
+const mobileLayout = window.matchMedia("(max-width: 800px)");
 
 let activeCategory = "all";
+let categoryIsOpen = true;
+
+// ==========================
+// POSITION FAQ RESULTS
+// ==========================
+
+function positionFAQResults() {
+
+    if (mobileLayout.matches) {
+
+        const selectedButton = document.querySelector(".category-btn.active");
+
+        if (selectedButton) {
+            selectedButton.insertAdjacentElement("afterend", faqResults);
+        } else {
+            faqContent.appendChild(faqResults);
+        }
+
+    } else {
+
+        faqContent.appendChild(faqResults);
+
+    }
+}
 
 // ==========================
 // DISPLAY FAQ QUESTIONS
@@ -133,45 +162,52 @@ function displayFAQs() {
 
     noResults.hidden = filteredFAQs.length > 0;
 
-    filteredFAQs.forEach((faq, index) => {
+    filteredFAQs.forEach(faq => {
 
         const faqItem = document.createElement("div");
         faqItem.className = "faq-item";
 
-  faqItem.innerHTML = `
-    <button class="faq-question" type="button" aria-expanded="false">
-        <span>${faq.question}</span>
-    </button>
+        faqItem.innerHTML = `
+            <button class="faq-question" type="button" aria-expanded="false">
+                <span>${faq.question}</span>
+            </button>
 
-    <div class="faq-answer" hidden>
-        <p>${faq.answer}</p>
-    </div>
-`;
+            <div class="faq-answer" hidden>
+                <p>${faq.answer}</p>
+            </div>
+        `;
 
         const questionButton = faqItem.querySelector(".faq-question");
 
- questionButton.addEventListener("click", () => {
+        questionButton.addEventListener("click", () => {
 
-    const wasOpen = faqItem.classList.contains("open");
+            const wasOpen = faqItem.classList.contains("open");
 
-    document.querySelectorAll(".faq-item").forEach(item => {
-        item.classList.remove("open");
+            document.querySelectorAll(".faq-item").forEach(item => {
 
-        item.querySelector(".faq-question")
-            .setAttribute("aria-expanded", "false");
+                item.classList.remove("open");
 
-        item.querySelector(".faq-answer").hidden = true;
-    });
+                item.querySelector(".faq-question")
+                    .setAttribute("aria-expanded", "false");
 
-    if (!wasOpen) {
-        faqItem.classList.add("open");
-        questionButton.setAttribute("aria-expanded", "true");
-        faqItem.querySelector(".faq-answer").hidden = false;
-    }
+                item.querySelector(".faq-answer").hidden = true;
 
-});
+            });
+
+            if (!wasOpen) {
+
+                faqItem.classList.add("open");
+
+                questionButton.setAttribute("aria-expanded", "true");
+
+                faqItem.querySelector(".faq-answer").hidden = false;
+
+            }
+
+        });
 
         faqList.appendChild(faqItem);
+
     });
 }
 
@@ -183,16 +219,56 @@ categoryButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
+        const isSameCategory = button.classList.contains("active");
+
+        // DESKTOP: Preserve original behaviour
+        if (!mobileLayout.matches) {
+
+            categoryButtons.forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+
+            activeCategory = button.dataset.category;
+
+            faqSearch.value = "";
+
+            categoryIsOpen = true;
+
+            faqResults.hidden = false;
+
+            displayFAQs();
+            positionFAQResults();
+
+            return;
+        }
+
+        // MOBILE: Toggle the selected category
+
         categoryButtons.forEach(btn => btn.classList.remove("active"));
+
+        faqSearch.value = "";
+
+        if (isSameCategory && categoryIsOpen) {
+
+            categoryIsOpen = false;
+
+            activeCategory = "none";
+
+            faqResults.hidden = true;
+
+            return;
+        }
+
+        categoryIsOpen = true;
 
         button.classList.add("active");
 
         activeCategory = button.dataset.category;
 
-        // Clear the search when selecting a category
-        faqSearch.value = "";
+        faqResults.hidden = false;
 
         displayFAQs();
+        positionFAQResults();
 
     });
 
@@ -204,35 +280,56 @@ categoryButtons.forEach(button => {
 
 function performSearch() {
 
-    // Reset category to All when searching
     activeCategory = "all";
 
+    categoryIsOpen = true;
+
+    faqResults.hidden = false;
+
     categoryButtons.forEach(btn => {
+
         btn.classList.remove("active");
 
         if (btn.dataset.category === "all") {
             btn.classList.add("active");
         }
+
     });
 
     displayFAQs();
+    positionFAQResults();
+
 }
 
 // Search automatically as the user types
 faqSearch.addEventListener("input", performSearch);
 
-// Keep the Search button working
+// Search button
 searchBtn.addEventListener("click", performSearch);
 
-// Keep Enter key working
+// Enter key
 faqSearch.addEventListener("keydown", event => {
+
     if (event.key === "Enter") {
+
         event.preventDefault();
+
         performSearch();
+
     }
+
 });
+
 // ==========================
 // INITIAL DISPLAY
 // ==========================
 
 displayFAQs();
+
+positionFAQResults();
+
+mobileLayout.addEventListener("change", () => {
+
+    positionFAQResults();
+
+});

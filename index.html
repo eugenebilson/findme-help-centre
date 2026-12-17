@@ -18,7 +18,8 @@
 
     <header class="header">
         <div class="container nav-container">
-<a href="index.html" class="logo">Find <span>Me</span></a>
+            <a href="index.html" class="logo">Find <span>Me</span></a>
+
             <nav class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="#contact">Contact Support</a>
@@ -76,10 +77,13 @@
 
                 <div class="faq-layout">
 
+                    <!-- CATEGORY SIDEBAR -->
                     <aside class="faq-sidebar">
+
                         <p class="sidebar-title">BROWSE BY TOPIC</p>
 
                         <div class="faq-categories" id="faqCategories">
+
                             <button class="category-btn active" data-category="all">
                                 <span>All questions</span>
                                 <span class="category-arrow">→</span>
@@ -116,6 +120,7 @@
                             <button class="category-btn" data-category="troubleshooting">
                                 Troubleshooting
                             </button>
+
                         </div>
 
                         <div class="sidebar-help">
@@ -124,22 +129,28 @@
                             <p>Our support team is available to help with your questions.</p>
                             <a href="#contact">Get support →</a>
                         </div>
+
                     </aside>
 
+                    <!-- FAQ QUESTIONS AND ANSWERS -->
                     <div class="faq-content">
-                        <div class="faq-content-heading">
-                            <div>
-                                <p class="eyebrow">FIND YOUR ANSWER</p>
-                                <h3>Frequently asked questions</h3>
-                            </div>
+<div class="faq-content-heading">
+    <div>
+        <p class="eyebrow">FIND YOUR ANSWER</p>
+        <h3>Frequently asked questions</h3>
+    </div>
+</div>
+                        <div class="faq-results" id="faqResults">
+
+                            <div class="faq-list" id="faqList"></div>
+
+                            <p class="no-results" id="noResults" hidden>
+                                No matching questions found. Try another search
+                                or choose a different topic.
+                            </p>
+
                         </div>
 
-                        <div class="faq-list" id="faqList"></div>
-
-                        <p class="no-results" id="noResults" hidden>
-                            No matching questions found. Try another search
-                            or choose a different topic.
-                        </p>
                     </div>
 
                 </div>
@@ -148,39 +159,49 @@
 
         <section class="contact-section" id="contact">
             <div class="container contact-content">
+
                 <div class="contact-text">
                     <p class="eyebrow">WE'RE HERE TO HELP</p>
+
                     <h2>Let's get you <span>connected</span></h2>
+
                     <p>
                         Couldn't find the answer you were looking for?
                         Reach out to our support team.
                     </p>
                 </div>
 
-<div class="contact-actions">
+                <div class="contact-actions">
 
-    <a href="mailto:info@rlgmedia.com.ng?subject=Find%20Me%20Support%20Request"
-       class="contact-btn">
-        Email Support
-    </a>
+                    <a href="mailto:info@rlgmedia.com.ng?subject=Find%20Me%20Support%20Request"
+                       class="contact-btn">
+                        Email Support
+                    </a>
 
-    <a href="https://wa.me/2349016666696?text=Hello%20Find%20Me%20Support%2C%20I%20need%20assistance."
-       class="whatsapp-btn"
-       target="_blank"
-       rel="noopener noreferrer">
-        WhatsApp Support
-    </a>
+                    <a href="https://wa.me/2349016666696?text=Hello%20Find%20Me%20Support%2C%20I%20need%20assistance."
+                       class="whatsapp-btn"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        WhatsApp Support
+                    </a>
 
-</div>
+                </div>
+
             </div>
         </section>
     </main>
 
     <footer class="footer">
         <div class="container footer-content">
-            <a href="index.html" class="footer-brand">Find Me</a>
+
+            <a href="index.html" class="footer-brand">
+                Find <span>Me</span>
+            </a>
+
             <p>&copy; 2026 Find Me. All rights reserved.</p>
+
             <a href="#faq">Back to top ↑</a>
+
         </div>
     </footer>
 
