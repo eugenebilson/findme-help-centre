@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find answers and support for using Find Me.">
+    <title>Help Centre | Find Me</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="faq.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav-container">
+<a href="index.html" class="logo">Find <span>Me</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#contact">Contact Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-copy">
+                <p class="eyebrow">FIND ME SUPPORT</p>
+
+                <h1>Answers start <span>here</span></h1>
+
+                <p class="hero-description">
+                    Everything you need to know about discovering people,
+                    making connections and using Find Me.
+                </p>
+            </div>
+
+            <div class="search-box">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+
+                <input
+                    type="text"
+                    id="faqSearch"
+                    placeholder="Search for answers..."
+                    aria-label="Search frequently asked questions"
+                >
+
+                <button type="button" id="searchBtn">Search</button>
+            </div>
+
+            <div class="hero-note">
+                <span class="status-dot"></span>
+                Find the information you need
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="faq-section" id="faq">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SUPPORT RESOURCES</p>
+                        <h2>How can we help?</h2>
+                    </div>
+
+                    <p class="section-intro">
+                        Explore topics or browse the questions below.
+                    </p>
+                </div>
+
+                <div class="faq-layout">
+
+                    <aside class="faq-sidebar">
+                        <p class="sidebar-title">BROWSE BY TOPIC</p>
+
+                        <div class="faq-categories" id="faqCategories">
+                            <button class="category-btn active" data-category="all">
+                                <span>All questions</span>
+                                <span class="category-arrow">→</span>
+                            </button>
+
+                            <button class="category-btn" data-category="getting-started">
+                                Getting Started
+                            </button>
+
+                            <button class="category-btn" data-category="account">
+                                Account & Profile
+                            </button>
+
+                            <button class="category-btn" data-category="discoverability">
+                                Discoverability
+                            </button>
+
+                            <button class="category-btn" data-category="connections">
+                                Connections
+                            </button>
+
+                            <button class="category-btn" data-category="messaging">
+                                Messaging
+                            </button>
+
+                            <button class="category-btn" data-category="notifications">
+                                Notifications
+                            </button>
+
+                            <button class="category-btn" data-category="privacy">
+                                Privacy & Safety
+                            </button>
+
+                            <button class="category-btn" data-category="troubleshooting">
+                                Troubleshooting
+                            </button>
+                        </div>
+
+                        <div class="sidebar-help">
+                            <span class="help-symbol">?</span>
+                            <h3>Need a hand?</h3>
+                            <p>Our support team is available to help with your questions.</p>
+                            <a href="#contact">Get support →</a>
+                        </div>
+                    </aside>
+
+                    <div class="faq-content">
+                        <div class="faq-content-heading">
+                            <div>
+                                <p class="eyebrow">FIND YOUR ANSWER</p>
+                                <h3>Frequently asked questions</h3>
+                            </div>
+                        </div>
+
+                        <div class="faq-list" id="faqList"></div>
+
+                        <p class="no-results" id="noResults" hidden>
+                            No matching questions found. Try another search
+                            or choose a different topic.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="container contact-content">
+                <div class="contact-text">
+                    <p class="eyebrow">WE'RE HERE TO HELP</p>
+                    <h2>Let's get you <span>connected</span></h2>
+                    <p>
+                        Couldn't find the answer you were looking for?
+                        Reach out to our support team.
+                    </p>
+                </div>
+
+<div class="contact-actions">
+
+    <a href="mailto:info@rlgmedia.com.ng?subject=Find%20Me%20Support%20Request"
+       class="contact-btn">
+        Email Support
+    </a>
+
+    <a href="https://wa.me/2349016666696?text=Hello%20Find%20Me%20Support%2C%20I%20need%20assistance."
+       class="whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer">
+        WhatsApp Support
+    </a>
+
+</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="footer-brand">Find Me</a>
+            <p>&copy; 2026 Find Me. All rights reserved.</p>
+            <a href="#faq">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <script src="faq.js"></script>
+
+</body>
+</html>
