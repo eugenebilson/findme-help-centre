@@ -41,8 +41,8 @@ const faqs = [
     },
     {
         category: "discoverability",
-        question: "How does a user check to see if other users are available?",
-        answer: "Check your internet connection, discoverability settings and the permissions requested by the app. You may also need to check whether other users are available in your discovery area"
+        question: "Why can't I see other users around me?",
+answer: "Check your internet connection, make sure your discoverability settings are enabled, and confirm that your location permissions are turned on. If the issue persists, try restarting the app"
     },
     {
         category: "connections",
